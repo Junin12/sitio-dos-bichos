@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - name: Regras do jogo (simulação)
         run: cat src/logic.js tests/simulacao.js | node
+      # Um arquivo de teste por vez: os papéis do Postgres (anon, authenticated) são do servidor inteiro,
+      # e criar o mesmo papel em paralelo dá erro de chave duplicada.
       - name: Servidor (migrações e funções)
-        run: npm test
+        run: node --test --test-concurrency=1 tests/*.test.mjs
         working-directory: backend
