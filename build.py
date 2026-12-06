@@ -38,11 +38,17 @@ if "--online" in sys.argv:
     api = ler("src", "api.js").replace("export const", "const").replace("export function", "function")
     online = f"window.SITIO_CONFIG = {json.dumps(cfg)};\n{api}\n{ler('src', 'online.js')}"
     html = base.replace("/*ONLINE*/", online)
-    cdn = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>\n'
+    # supabase-js guardado em docs/vendor (antes vinha do jsdelivr): o app da loja não depende de CDN de terceiros
+    cdn = '<script src="vendor/supabase-2.45.4.js"></script>\n'
     if "<script>" not in html:
         raise SystemExit("template sem <script>")
     # a biblioteca precisa carregar antes do script do jogo
     html = html.replace("<script>", cdn + "<script>", 1)
+    # fontes guardadas em docs/fonts (antes Google Fonts): abrem sem internet e não mandam dados ao Google
+    google = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Mulish:wght@400;600;700;800&display=swap">'
+    if google not in html:
+        raise SystemExit("link do Google Fonts mudou: atualize build.py e docs/fonts")
+    html = html.replace(google, '<link rel="stylesheet" href="fonts/fontes.css">')
     (raiz / "docs").mkdir(exist_ok=True)
     (raiz / "docs" / "index.html").write_text(html, encoding="utf-8")
     (raiz / "docs" / "privacidade.html").write_text(ler("src", "privacidade.html"), encoding="utf-8")
