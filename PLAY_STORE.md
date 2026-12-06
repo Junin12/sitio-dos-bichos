@@ -18,7 +18,7 @@ Este jogo hoje é um site (PWA). Para entrar na loja, ele vai dentro de um app A
 6. **Classificação indicativa**: responda o questionário (IARC). O jogo não tem violência, apostas com dinheiro nem conteúdo adulto.
 7. **Chance dos ovos**: a Play e a lei brasileira recomendam mostrar as chances. Elas estão em Ovos → "Chances de cada ovo". Mantenha essa tela se vender ovos com dinheiro real no futuro.
 8. **Anúncios e crianças**: se marcar o app como direcionado a crianças, só use redes de anúncios certificadas para famílias e desligue o ID de publicidade. Hoje o texto da política diz que o jogo não é direcionado a menores de 13 anos.
-9. **Material de loja**: ícone 512×512 (`docs/icon-512.png` serve de base), imagem de destaque 1024×500, ao menos 2 capturas de tela, descrição curta e longa.
+9. **Material de loja**: ícone 512×512 (`docs/icon-512.png`), destaque 1024×500 pronto em `play-store/destaque-1024x500.png` e 4 capturas 1080×1920 em `play-store/capturas/` (sítio no nível 22, feitas com um progresso simulado). Falta só a descrição curta e longa.
 
 ## Contas falsas e abuso (CAPTCHA)
 O login é anônimo, então qualquer pessoa pode criar muitas contas. O servidor já limita ações por hora, valida tudo o que o app informa e só paga convites quando o convidado chega ao nível 3 (máximo de 20 por pessoa). Para ir além:
